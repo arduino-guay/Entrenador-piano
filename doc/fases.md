@@ -21,6 +21,7 @@ Formato TODO: `- [x]` realizada · `- [ ]` pendiente.
 - [x] Dependencias base (`zustand`, `opensheetmusicdisplay`, `jszip`, `idb-keyval`, `smplr`).
 - [x] Estructura de carpetas `src/`.
 - [x] Punto de entrada (`principal.tsx`) y componente raíz `Aplicacion`.
+- [x] README con explicación del producto, requisitos, arranque y estructura del repositorio.
 
 ### Fase 1 — Dominio y constantes
 - [x] `core/constantes.ts` (notas naturales, colores por defecto, MIDI, BPM, tolerancia, límites).
