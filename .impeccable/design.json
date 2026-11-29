@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T12:00:00.000Z",
+  "title": "Design System: Entrenador de Piano",
+  "extensions": {
+    "colorMeta": {
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Pizarra Profunda",
+        "canonical": "#0f1115",
+        "tonalRamp": [
+          "oklch(0.15 0.010 250)",
+          "oklch(0.26 0.010 250)",
+          "oklch(0.37 0.010 250)",
+          "oklch(0.48 0.010 250)",
+          "oklch(0.59 0.010 250)",
+          "oklch(0.70 0.010 250)",
+          "oklch(0.81 0.010 250)",
+          "oklch(0.92 0.010 250)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel de Estudio",
+        "canonical": "#171a21",
+        "tonalRamp": [
+          "oklch(0.15 0.020 248)",
+          "oklch(0.26 0.020 248)",
+          "oklch(0.37 0.020 248)",
+          "oklch(0.48 0.020 248)",
+          "oklch(0.59 0.020 248)",
+          "oklch(0.70 0.020 248)",
+          "oklch(0.81 0.020 248)",
+          "oklch(0.92 0.020 248)"
+        ]
+      },
+      "lienzo": {
+        "role": "neutral",
+        "displayName": "Marfil del Atril",
+        "canonical": "#f8f7f2",
+        "tonalRamp": [
+          "oklch(0.15 0.008 95)",
+          "oklch(0.26 0.008 95)",
+          "oklch(0.37 0.008 95)",
+          "oklch(0.48 0.008 95)",
+          "oklch(0.59 0.008 95)",
+          "oklch(0.70 0.008 95)",
+          "oklch(0.81 0.008 95)",
+          "oklch(0.92 0.008 95)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#14171f",
+        "tonalRamp": [
+          "oklch(0.15 0.015 258)",
+          "oklch(0.26 0.015 258)",
+          "oklch(0.37 0.015 258)",
+          "oklch(0.48 0.015 258)",
+          "oklch(0.59 0.015 258)",
+          "oklch(0.70 0.015 258)",
+          "oklch(0.81 0.015 258)",
+          "oklch(0.92 0.015 258)"
+        ]
+      },
+      "texto-suave": {
+        "role": "neutral",
+        "displayName": "Texto Suave",
+        "canonical": "#e2e8f0",
+        "tonalRamp": [
+          "oklch(0.15 0.014 248)",
+          "oklch(0.26 0.014 248)",
+          "oklch(0.37 0.014 248)",
+          "oklch(0.48 0.014 248)",
+          "oklch(0.59 0.014 248)",
+          "oklch(0.70 0.014 248)",
+          "oklch(0.81 0.014 248)",
+          "oklch(0.92 0.014 248)"
+        ]
+      },
+      "texto-atenuado": {
+        "role": "neutral",
+        "displayName": "Texto Atenuado",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "oklch(0.15 0.030 260)",
+          "oklch(0.26 0.030 260)",
+          "oklch(0.37 0.030 260)",
+          "oklch(0.48 0.030 260)",
+          "oklch(0.59 0.030 260)",
+          "oklch(0.70 0.030 260)",
+          "oklch(0.81 0.030 260)",
+          "oklch(0.92 0.030 260)"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.37 0 0)",
+          "oklch(0.48 0 0)",
+          "oklch(0.59 0 0)",
+          "oklch(0.70 0 0)",
+          "oklch(0.81 0 0)",
+          "oklch(0.92 0 0)"
+        ]
+      },
+      "pizarra-clara": {
+        "role": "neutral",
+        "displayName": "Pizarra Clara",
+        "canonical": "#334155",
+        "tonalRamp": [
+          "oklch(0.15 0.020 260)",
+          "oklch(0.26 0.020 260)",
+          "oklch(0.37 0.020 260)",
+          "oklch(0.48 0.020 260)",
+          "oklch(0.59 0.020 260)",
+          "oklch(0.70 0.020 260)",
+          "oklch(0.81 0.020 260)",
+          "oklch(0.92 0.020 260)"
+        ]
+      },
+      "acierto": {
+        "role": "feedback",
+        "displayName": "Verde Acierto",
+        "canonical": "#22c55e",
+        "tonalRamp": [
+          "oklch(0.15 0.180 145)",
+          "oklch(0.26 0.180 145)",
+          "oklch(0.37 0.180 145)",
+          "oklch(0.48 0.180 145)",
+          "oklch(0.59 0.180 145)",
+          "oklch(0.70 0.180 145)",
+          "oklch(0.81 0.180 145)",
+          "oklch(0.92 0.180 145)"
+        ]
+      },
+      "pendiente": {
+        "role": "feedback",
+        "displayName": "Ámbar Pendiente",
+        "canonical": "#f59e0b",
+        "tonalRamp": [
+          "oklch(0.15 0.160 75)",
+          "oklch(0.26 0.160 75)",
+          "oklch(0.37 0.160 75)",
+          "oklch(0.48 0.160 75)",
+          "oklch(0.59 0.160 75)",
+          "oklch(0.70 0.160 75)",
+          "oklch(0.81 0.160 75)",
+          "oklch(0.92 0.160 75)"
+        ]
+      },
+      "error": {
+        "role": "feedback",
+        "displayName": "Rojo Error",
+        "canonical": "#ef4444",
+        "tonalRamp": [
+          "oklch(0.15 0.210 25)",
+          "oklch(0.26 0.210 25)",
+          "oklch(0.37 0.210 25)",
+          "oklch(0.48 0.210 25)",
+          "oklch(0.59 0.210 25)",
+          "oklch(0.70 0.210 25)",
+          "oklch(0.81 0.210 25)",
+          "oklch(0.92 0.210 25)"
+        ]
+      },
+      "silencio": {
+        "role": "feedback",
+        "displayName": "Gris Silencio",
+        "canonical": "#6b7280",
+        "tonalRamp": [
+          "oklch(0.15 0.012 255)",
+          "oklch(0.26 0.012 255)",
+          "oklch(0.37 0.012 255)",
+          "oklch(0.48 0.012 255)",
+          "oklch(0.59 0.012 255)",
+          "oklch(0.70 0.012 255)",
+          "oklch(0.81 0.012 255)",
+          "oklch(0.92 0.012 255)"
+        ]
+      },
+      "nota-do": {
+        "role": "note",
+        "displayName": "Do — Marrón Madera",
+        "canonical": "#8b4513",
+        "tonalRamp": [
+          "oklch(0.15 0.095 48)",
+          "oklch(0.26 0.095 48)",
+          "oklch(0.37 0.095 48)",
+          "oklch(0.48 0.095 48)",
+          "oklch(0.59 0.095 48)",
+          "oklch(0.70 0.095 48)",
+          "oklch(0.81 0.095 48)",
+          "oklch(0.92 0.095 48)"
+        ]
+      },
+      "nota-re": {
+        "role": "note",
+        "displayName": "Re — Rojo Señal",
+        "canonical": "#ef4444",
+        "tonalRamp": [
+          "oklch(0.15 0.210 25)",
+          "oklch(0.26 0.210 25)",
+          "oklch(0.37 0.210 25)",
+          "oklch(0.48 0.210 25)",
+          "oklch(0.59 0.210 25)",
+          "oklch(0.70 0.210 25)",
+          "oklch(0.81 0.210 25)",
+          "oklch(0.92 0.210 25)"
+        ]
+      },
+      "nota-mi": {
+        "role": "note",
+        "displayName": "Mi — Naranja Cálido",
+        "canonical": "#f97316",
+        "tonalRamp": [
+          "oklch(0.15 0.180 50)",
+          "oklch(0.26 0.180 50)",
+          "oklch(0.37 0.180 50)",
+          "oklch(0.48 0.180 50)",
+          "oklch(0.59 0.180 50)",
+          "oklch(0.70 0.180 50)",
+          "oklch(0.81 0.180 50)",
+          "oklch(0.92 0.180 50)"
+        ]
+      },
+      "nota-fa": {
+        "role": "note",
+        "displayName": "Fa — Amarillo Ámbar",
+        "canonical": "#eab308",
+        "tonalRamp": [
+          "oklch(0.15 0.180 95)",
+          "oklch(0.26 0.180 95)",
+          "oklch(0.37 0.180 95)",
+          "oklch(0.48 0.180 95)",
+          "oklch(0.59 0.180 95)",
+          "oklch(0.70 0.180 95)",
+          "oklch(0.81 0.180 95)",
+          "oklch(0.92 0.180 95)"
+        ]
+      },
+      "nota-sol": {
+        "role": "note",
+        "displayName": "Sol — Verde Práctica",
+        "canonical": "#22c55e",
+        "tonalRamp": [
+          "oklch(0.15 0.180 145)",
+          "oklch(0.26 0.180 145)",
+          "oklch(0.37 0.180 145)",
+          "oklch(0.48 0.180 145)",
+          "oklch(0.59 0.180 145)",
+          "oklch(0.70 0.180 145)",
+          "oklch(0.81 0.180 145)",
+          "oklch(0.92 0.180 145)"
+        ]
+      },
+      "nota-la": {
+        "role": "note",
+        "displayName": "La — Azul Lectura",
+        "canonical": "#3b82f6",
+        "tonalRamp": [
+          "oklch(0.15 0.180 260)",
+          "oklch(0.26 0.180 260)",
+          "oklch(0.37 0.180 260)",
+          "oklch(0.48 0.180 260)",
+          "oklch(0.59 0.180 260)",
+          "oklch(0.70 0.180 260)",
+          "oklch(0.81 0.180 260)",
+          "oklch(0.92 0.180 260)"
+        ]
+      },
+      "nota-si": {
+        "role": "note",
+        "displayName": "Si — Violeta Encuentro",
+        "canonical": "#8b5cf6",
+        "tonalRamp": [
+          "oklch(0.15 0.220 290)",
+          "oklch(0.26 0.220 290)",
+          "oklch(0.37 0.220 290)",
+          "oklch(0.48 0.220 290)",
+          "oklch(0.59 0.220 290)",
+          "oklch(0.70 0.220 290)",
+          "oklch(0.81 0.220 290)",
+          "oklch(0.92 0.220 290)"
+        ]
+      },
+      "tecla-blanca": {
+        "role": "keyboard",
+        "displayName": "Tecla Blanca",
+        "canonical": "#f8fafc",
+        "tonalRamp": [
+          "oklch(0.15 0.004 220)",
+          "oklch(0.26 0.004 220)",
+          "oklch(0.37 0.004 220)",
+          "oklch(0.48 0.004 220)",
+          "oklch(0.59 0.004 220)",
+          "oklch(0.70 0.004 220)",
+          "oklch(0.81 0.004 220)",
+          "oklch(0.92 0.004 220)"
+        ]
+      },
+      "tecla-negra": {
+        "role": "keyboard",
+        "displayName": "Tecla Negra",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "oklch(0.15 0.015 250)",
+          "oklch(0.26 0.015 250)",
+          "oklch(0.37 0.015 250)",
+          "oklch(0.48 0.015 250)",
+          "oklch(0.59 0.015 250)",
+          "oklch(0.70 0.015 250)",
+          "oklch(0.81 0.015 250)",
+          "oklch(0.92 0.015 250)"
+        ]
+      },
+      "esperada-derecha": {
+        "role": "keyboard",
+        "displayName": "Esperada Derecha",
+        "canonical": "#3b82f6",
+        "tonalRamp": [
+          "oklch(0.15 0.180 260)",
+          "oklch(0.26 0.180 260)",
+          "oklch(0.37 0.180 260)",
+          "oklch(0.48 0.180 260)",
+          "oklch(0.59 0.180 260)",
+          "oklch(0.70 0.180 260)",
+          "oklch(0.81 0.180 260)",
+          "oklch(0.92 0.180 260)"
+        ]
+      },
+      "esperada-izquierda": {
+        "role": "keyboard",
+        "displayName": "Esperada Izquierda",
+        "canonical": "#ec4899",
+        "tonalRamp": [
+          "oklch(0.15 0.220 355)",
+          "oklch(0.26 0.220 355)",
+          "oklch(0.37 0.220 355)",
+          "oklch(0.48 0.220 355)",
+          "oklch(0.59 0.220 355)",
+          "oklch(0.70 0.220 355)",
+          "oklch(0.81 0.220 355)",
+          "oklch(0.92 0.220 355)"
+        ]
+      },
+      "escala-blanca": {
+        "role": "keyboard",
+        "displayName": "Escala Blanca",
+        "canonical": "#a5f3fc",
+        "tonalRamp": [
+          "oklch(0.15 0.070 200)",
+          "oklch(0.26 0.070 200)",
+          "oklch(0.37 0.070 200)",
+          "oklch(0.48 0.070 200)",
+          "oklch(0.59 0.070 200)",
+          "oklch(0.70 0.070 200)",
+          "oklch(0.81 0.070 200)",
+          "oklch(0.92 0.070 200)"
+        ]
+      },
+      "escala-negra": {
+        "role": "keyboard",
+        "displayName": "Escala Negra",
+        "canonical": "#0e7490",
+        "tonalRamp": [
+          "oklch(0.15 0.100 210)",
+          "oklch(0.26 0.100 210)",
+          "oklch(0.37 0.100 210)",
+          "oklch(0.48 0.100 210)",
+          "oklch(0.59 0.100 210)",
+          "oklch(0.70 0.100 210)",
+          "oklch(0.81 0.100 210)",
+          "oklch(0.92 0.100 210)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título de la aplicación y encabezados de sección."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto de controles e interacciones."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadatos, estado MIDI y notas al pie."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambiental-suave",
+        "value": "0 4px 16px rgba(0,0,0,0.4)",
+        "purpose": "Separar la barra superior del fondo."
+      },
+      {
+        "name": "ambiental-superior",
+        "value": "0 -4px 16px rgba(0,0,0,0.4)",
+        "purpose": "Separar la barra inferior del fondo."
+      },
+      {
+        "name": "atril",
+        "value": "0 10px 36px rgba(0,0,0,0.5)",
+        "purpose": "Levantar el lienzo de la partitura sobre la sala en penumbra."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transicion-estandar",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1) 150ms",
+        "purpose": "Transición por defecto de estados (hover, foco) en controles."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Botón táctil",
+      "kind": "button",
+      "refersTo": "button-tactil",
+      "description": "Botón de control de práctica: transporte, carga, conexión MIDI. Táctil y seguro.",
+      "html": "<button class=\"ds-btn-tactil\">Practicar</button>",
+      "css": ".ds-btn-tactil { background: #0f1115; color: #e2e8f0; padding: 8px 12px; min-height: 44px; min-width: 44px; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; font: 500 0.875rem/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; transition: background 150ms cubic-bezier(0.4,0,0.2,1); cursor: pointer; } .ds-btn-tactil:hover { background: #334155; } .ds-btn-tactil:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; } .ds-btn-tactil:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Botón táctil (icono)",
+      "kind": "button",
+      "refersTo": "button-tactil",
+      "description": "Variante de transporte con icono SVG inline (play/stop), misma base táctil.",
+      "html": "<button class=\"ds-btn-tactil ds-btn-icono\" aria-label=\"Previsualizar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2.5v11l9-5.5z\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-btn-tactil { background: #0f1115; color: #e2e8f0; padding: 8px; min-height: 44px; min-width: 44px; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; transition: background 150ms cubic-bezier(0.4,0,0.2,1); cursor: pointer; } .ds-btn-tactil:hover { background: #334155; } .ds-btn-tactil:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; } .ds-btn-icono { display: inline-flex; align-items: center; justify-content: center; }"
+    },
+    {
+      "name": "Select de manos",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Selector de mano (Ambas / Derecha / Izquierda), base idéntica al botón táctil.",
+      "html": "<select class=\"ds-select\"><option>Ambas</option><option>Derecha</option><option>Izquierda</option></select>",
+      "css": ".ds-select { background: #0f1115; color: #e2e8f0; min-height: 44px; padding: 0 8px; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; font: 400 0.875rem/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-select:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }"
+    },
+    {
+      "name": "Stepper de BPM",
+      "kind": "custom",
+      "refersTo": "button-tactil",
+      "description": "Botones −/+ táctiles flanqueando un valor tabular centrado de ancho fijo.",
+      "html": "<div class=\"ds-stepper\"><button class=\"ds-btn-tactil\" aria-label=\"Menos\">−</button><span class=\"ds-stepper-valor\">60 BPM</span><button class=\"ds-btn-tactil\" aria-label=\"Más\">+</button></div>",
+      "css": ".ds-stepper { display: inline-flex; align-items: center; gap: 4px; } .ds-btn-tactil { background: #0f1115; color: #e2e8f0; padding: 8px 12px; min-height: 44px; min-width: 44px; border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; font: 500 0.875rem/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; transition: background 150ms cubic-bezier(0.4,0,0.2,1); cursor: pointer; } .ds-btn-tactil:hover { background: #334155; } .ds-stepper-valor { font-variant-numeric: tabular-nums; font: 400 0.875rem/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; width: 56px; text-align: center; color: #e2e8f0; }"
+    },
+    {
+      "name": "Toast de error",
+      "kind": "card",
+      "refersTo": "error",
+      "description": "Aviso de error efímero, abajo a la derecha, sobre rojo error con texto blanco.",
+      "html": "<div class=\"ds-toast\">No se pudo conectar el piano.</div>",
+      "css": ".ds-toast { background: #ef4444; color: #ffffff; padding: 8px 12px; border-radius: 6px; font: 500 0.875rem/1.25 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; max-width: 24rem; }"
+    },
+    {
+      "name": "Lienzo de partitura",
+      "kind": "custom",
+      "refersTo": "lienzo",
+      "description": "Lienzo marfil claro con scroll interno que contiene el render SVG de la partitura.",
+      "html": "<div class=\"ds-lienzo\"></div>",
+      "css": ".ds-lienzo { background: #f8f7f2; border-radius: 6px; width: 100%; height: 100%; min-height: 200px; overflow: auto; }"
+    },
+    {
+      "name": "Teclado virtual",
+      "kind": "custom",
+      "refersTo": "tecla-blanca",
+      "description": "Piano SVG con teclas blancas y negras de proporciones reales; estados esperada (azul/rosa), acierto (verde) y error (rojo).",
+      "html": "<svg class=\"ds-teclado\" viewBox=\"0 0 120 50\" preserveAspectRatio=\"none\" aria-label=\"Teclado virtual\"><rect class=\"ds-tecla-blanca\" x=\"0\" y=\"0\" width=\"24\" height=\"50\"/><rect class=\"ds-tecla-blanca\" x=\"24\" y=\"0\" width=\"24\" height=\"50\"/><rect class=\"ds-tecla-blanca esperada\" x=\"48\" y=\"0\" width=\"24\" height=\"50\"/><rect class=\"ds-tecla-negra\" x=\"18\" y=\"0\" width=\"14\" height=\"30\"/><rect class=\"ds-tecla-negra\" x=\"42\" y=\"0\" width=\"14\" height=\"30\"/></svg>",
+      "css": ".ds-teclado { width: 100%; height: 100%; display: block; } .ds-tecla-blanca { fill: #f8fafc; stroke: #111827; stroke-width: 1; } .ds-tecla-blanca.esperada { fill: #3b82f6; } .ds-tecla-negra { fill: #111827; stroke: #111827; stroke-width: 1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Taller del Pianista",
+    "overview": "La interfaz es el banco de trabajo del pianista: un atril iluminado (el lienzo claro de la partitura) en medio de una sala en penumbra (los neutros pizarra). Todo lo que no es partitura retrocede; lo que importa —la lectura y la coordinación bimanual— queda en primer plano. Personalidad instrumental y sobria: una herramienta de estudio precisa, sin ornamento. Los controles son táctiles y seguros, pensados para tocarse en una tablet apaisada sin apartar la vista del pentagrama. El feedback (acierto, pendiente, error) es inmediato pero contenido, reservado a tres colores que nunca decoran. Dirección aplicada: sombras ambientales suaves que separan la partitura (el atril) del fondo; los neutros se entibiarán hacia la madera/marfil en una pasada posterior (valores a definir). No existe logotipo ni activos de marca: no inventarlos.",
+    "keyCharacteristics": [
+      "Atril luminoso sobre sala en penumbra (lienzo claro, neutros oscuros).",
+      "Instrumental y sobrio; la partitura es el único protagonista.",
+      "Controles táctiles amplios (≥44 px) para tablet apaisada.",
+      "Semántica reservada: verde/ámbar/rojo solo para feedback.",
+      "Números tabulares para BPM, compases y milisegundos."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Semantics Rule",
+        "body": "Verde, ámbar y rojo están reservados en exclusiva al feedback (acierto, pendiente, error). Nunca decoran.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Color Per Note Rule",
+        "body": "Los 7 colores se asignan a la nota natural (Do–Si); la alteración y la octava nunca cambian el color de la nota base.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legibility Rule",
+        "body": "Sobre el lienzo, los 7 colores se suavizan ligeramente (o llevan un borde sutil) para no competir con la tinta.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm-Wood Direction",
+        "body": "Los neutros se entibiarán levemente hacia la madera/marfil; los actuales son la base implementada.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Numbers Rule",
+        "body": "BPM, compases y milisegundos usan siempre font-variant-numeric: tabular-nums para que no \"bailen\" horizontalmente al cambiar de valor.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft-Ambient Direction",
+        "body": "La profundidad se expresa con sombras ambientales suaves, no con bordes duros; los bordes finos de los controles son definición, no elevación.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar objetivos táctiles ≥44 px y espaciados para tablet.",
+      "Do usar tabular-nums en BPM, compases y milisegundos.",
+      "Do reservar verde/ámbar/rojo al feedback de práctica.",
+      "Do mantener la partitura como zona dominante (~55–65 % del alto).",
+      "Do mantener lienzo claro con tinta oscura para la lectura."
+    ],
+    "donts": [
+      "Don't usar verde/ámbar/rojo de forma decorativa.",
+      "Don't dejar que los 7 colores coincidan visualmente con el verde/rojo de feedback sobre la partitura; suavizarlos o perfilarlos.",
+      "Don't usar negro puro (#000000) para fondos.",
+      "Don't meter menús laterales anchos que aplasten el pentagrama.",
+      "Don't usar sliders finos para BPM/compases; usar botones −/+.",
+      "Don't inventar logotipo ni activos de marca (no definidos aún)."
+    ]
+  }
+}

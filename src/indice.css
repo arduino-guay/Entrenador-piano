@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/*
+ * Tema "Studio Dark" con superficies neutras (doc/estilo.md).
+ * Los tokens de color generan utilidades Tailwind (bg-fondo, bg-panel, text-tinta, etc.).
+ */
+@theme {
+  /* Fondo oscuro de bajo deslumbramiento y paneles */
+  --color-fondo: #0f1115;
+  --color-panel: #171a21;
+
+  /* Lienzo claro de la partitura con tinta oscura */
+  --color-lienzo: #f8f7f2;
+  --color-tinta: #14171f;
+
+  /* Semántica reservada para feedback (acierto / pendiente / error) */
+  --color-acierto: #22c55e;
+  --color-pendiente: #f59e0b;
+  --color-error: #ef4444;
+
+  /* Sombras ambientales suaves (dirección "El Taller del Pianista") */
+  --shadow-ambiental: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-ambiental-superior: 0 -4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-atril: 0 10px 36px rgba(0, 0, 0, 0.5);
+
+  /* Tipografía sans-serif moderna */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Inter", "Plus Jakarta Sans",
+    sans-serif;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+}
+
+/* Selección de texto y foco visibles, tematizados desde la paleta */
+::selection {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Barra de desplazamiento de la interfaz oscura (Chromium + Firefox) */
+* {
+  scrollbar-color: #334155 #171a21;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #171a21;
+  border-radius: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Barra de desplazamiento del lienzo claro de la partitura */
+.scroll-lienzo {
+  scrollbar-color: #94a3b8 #f8f7f2;
+}
+
+.scroll-lienzo::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-color: #f8f7f2;
+}
+
+.scroll-lienzo::-webkit-scrollbar-track {
+  background: #f8f7f2;
+}
+
+/* Números estables para datos numéricos (BPM, compases, milisegundos) */
+.numeros-tabulares {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botones táctiles amplios para escritorio y tablet (doc/estilo.md) */
+@layer components {
+  .btn-tactil {
+    @apply min-h-11 min-w-11 rounded-md bg-fondo px-3 text-sm font-medium text-slate-200 ring-1 ring-white/15 transition hover:bg-slate-700;
+  }
+
+  .btn-tactil:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
