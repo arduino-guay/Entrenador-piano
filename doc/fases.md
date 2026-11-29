@@ -22,6 +22,7 @@ Formato TODO: `- [x]` realizada · `- [ ]` pendiente.
 - [x] Estructura de carpetas `src/`.
 - [x] Punto de entrada (`principal.tsx`) y componente raíz `Aplicacion`.
 - [x] README con explicación del producto, requisitos, arranque y estructura del repositorio.
+- [x] Despliegue estático en GitHub Pages con build de Vite en GitHub Actions.
 
 ### Fase 1 — Dominio y constantes
 - [x] `core/constantes.ts` (notas naturales, colores por defecto, MIDI, BPM, tolerancia, límites).
