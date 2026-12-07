@@ -1,19 +1,17 @@
 import {
   ALTERACION_POR_DEFECTO,
+  BASE_NUMERICA,
   BPM_POR_DEFECTO_MUSICXML,
-  NOTAS_NATURALES,
   PENTAGRAMA_POR_DEFECTO,
   PULSOS_POR_COMPAS_POR_DEFECTO_MUSICXML,
   VOZ_POR_DEFECTO,
 } from '../constantes'
+import { esNombrePaso } from '../notas/nota'
 import type { NombrePaso } from '../tipos'
 import type { AlturaParseada, CompasParseado, ElementoCompas, PartituraParseada } from './tipos'
 
 /** Etiqueta que inserta DOMParser cuando el documento XML no es válido. */
 const ETIQUETA_ERROR_PARSEO = 'parsererror'
-
-/** Base numérica usada al convertir texto a entero. */
-const BASE_NUMERICA = 10
 
 /**
  * Analiza un documento MusicXML (*score-partwise*) y devuelve una partitura normalizada.
@@ -183,7 +181,7 @@ function leerAltura(nota: Element): AlturaParseada {
   }
 
   const pasoTexto = textoDeElemento(pitch, 'step')
-  if (pasoTexto === undefined || !esPasoNatural(pasoTexto)) {
+  if (pasoTexto === undefined || !esNombrePaso(pasoTexto)) {
     throw new Error(`Paso de nota no válido: "${pasoTexto ?? 'vacío'}".`)
   }
 
@@ -202,13 +200,6 @@ function leerAltura(nota: Element): AlturaParseada {
     alteracion: Number.isNaN(alteracion) ? ALTERACION_POR_DEFECTO : alteracion,
     octava: Number.parseInt(octavaTexto, BASE_NUMERICA),
   }
-}
-
-/**
- * Comprueba si una cadena es un paso natural válido (C..B).
- */
-function esPasoNatural(paso: string): paso is NombrePaso {
-  return (NOTAS_NATURALES as readonly string[]).includes(paso)
 }
 
 /**

@@ -37,6 +37,43 @@ export const SEMITONOS_DESDE_DO_POR_PASO: Record<NombrePaso, number> = {
   B: 11,
 }
 
+/* --------------------- Armaduras y transposición (RF-11) ---------------------- */
+
+/** Orden en que aparecen los sostenidos en la armadura (Fa, Do, Sol, Re, La, Mi, Si). */
+export const ORDEN_SOSTENIDOS: readonly NombrePaso[] = ['F', 'C', 'G', 'D', 'A', 'E', 'B']
+
+/** Orden en que aparecen los bemoles en la armadura (Si, Mi, La, Re, Sol, Do, Fa). */
+export const ORDEN_BEMOLES: readonly NombrePaso[] = ['B', 'E', 'A', 'D', 'G', 'C', 'F']
+
+/** Semitonos que asciende cada quinta: un sostenido desplaza la tónica 7 semitonos. */
+export const SEMITONOS_POR_QUINTA = 7
+
+/** Quintas necesarias para volver a la misma clase de altura (ciclo enharmónico). */
+export const ARMADURAS_POR_CICLO_ENHARMONICO = 12
+
+/** Máximo desplazamiento en semitonos que permite el control de transporte (± media octava). */
+export const LIMITE_SEMITONOS_TRANSPORTE = 6
+
+/** Transposición con la que arranca cada partitura: sin cambio de tono. */
+export const TRANSPOSICION_INICIAL = 0
+
+/** Nombres de las tónicas mayores para las armaduras simples (de -6 a +6 alteraciones). */
+export const NOMBRES_TONICA_MAYOR: Record<number, string> = {
+  [-6]: 'Sol♭ mayor',
+  [-5]: 'Re♭ mayor',
+  [-4]: 'La♭ mayor',
+  [-3]: 'Mi♭ mayor',
+  [-2]: 'Si♭ mayor',
+  [-1]: 'Fa mayor',
+  0: 'Do mayor',
+  1: 'Sol mayor',
+  2: 'Re mayor',
+  3: 'La mayor',
+  4: 'Mi mayor',
+  5: 'Si mayor',
+  6: 'Fa♯ mayor',
+}
+
 /* --------------------------- Colores por defecto (RF-04) ----------------------------- */
 
 /**
@@ -161,6 +198,15 @@ export const PENTAGRAMA_POR_DEFECTO = 1
 /** Alteración por defecto cuando una nota omite `<alter>` (nota natural). */
 export const ALTERACION_POR_DEFECTO = 0
 
+/** Alteración de un sostenido, en semitonos. */
+export const ALTERACION_SOSTENIDO = 1
+
+/** Alteración de un bemol, en semitonos. */
+export const ALTERACION_BEMOL = -1
+
+/** Base numérica usada al convertir texto a entero. */
+export const BASE_NUMERICA = 10
+
 /* ------------------------------- Metrónomo (RF-08) ------------------------------- */
 
 /** Subdivisión por defecto del metrónomo: negra (pulso simple). */
@@ -195,3 +241,19 @@ export const GANANCIA_MINIMA_CLICK = 0.001
 
 /** Duración del click del metrónomo en segundos. */
 export const DURACION_CLICK_SEGUNDOS = 0.05
+
+/* ---------------------- Presentación de la partitura (RF-10) ---------------------- */
+
+/**
+ * Por defecto la letra no se muestra: la partitura se lee mejor sin texto cantado.
+ */
+export const MOSTRAR_LETRA_POR_DEFECTO = false
+
+/**
+ * Por defecto se ocultan las anotaciones de expresión (dinámicas, matices, pedales,
+ * marcas de metrónomo), que en muchas exportaciones de MuseScore saturan la lectura.
+ */
+export const MOSTRAR_ANOTACIONES_POR_DEFECTO = false
+
+/** Por defecto se ocultan el título y los créditos de página para ganar espacio vertical. */
+export const MOSTRAR_TITULO_POR_DEFECTO = false

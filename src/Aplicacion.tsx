@@ -22,18 +22,26 @@ export function Aplicacion() {
       <Controles
         bpm={practica.bpm}
         seleccionManos={practica.seleccionManos}
+        transposicion={practica.transposicion}
+        armaduraFifths={practica.armaduraFifths}
         estadoMidi={practica.estadoMidi}
         reproduciendo={practica.reproduciendo}
         hayPartitura={practica.timeline.length > 0}
         enEspera={practica.estadoPractica === 'espera'}
+        preferenciasVista={practica.preferenciasVista}
         alCambiarBpm={practica.cambiarBpm}
         alCambiarManos={practica.cambiarManos}
+        alCambiarTransposicion={practica.cambiarTransposicion}
+        alSimplificarArmadura={practica.simplificarArmadura}
         alCargarArchivo={practica.cargarArchivo}
         alConectarMidi={practica.conectarMidi}
         alPrevisualizar={practica.previsualizar}
         alDetenerPrevisualizacion={practica.detenerPrevisualizacion}
         alIniciarEspera={practica.iniciarEspera}
         alDetener={practica.detener}
+        alCambiarMostrarLetra={practica.establecerMostrarLetra}
+        alCambiarMostrarAnotaciones={practica.establecerMostrarAnotaciones}
+        alCambiarMostrarTitulo={practica.establecerMostrarTituloYCreditos}
       >
         <Metronomo
           activo={practica.metronomoActivo}
@@ -51,6 +59,8 @@ export function Aplicacion() {
             timeline={practica.timeline}
             indiceEventoActual={practica.reproduciendo ? practica.indiceCursor : practica.indiceEventoActual}
             mostrarEncuentros={!practica.reproduciendo}
+            preferenciasVista={practica.preferenciasVista}
+            transposicion={practica.transposicion}
           />
         ) : (
           <EstadoVacio />

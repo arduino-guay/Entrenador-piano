@@ -1,5 +1,8 @@
 import { useRef, type ReactNode } from 'react'
+import type { PreferenciasVistaPartitura } from '../../core/musicxml/limpiadorPartitura'
 import type { Mano } from '../../core/tipos'
+import { GrupoVista } from './GrupoVista'
+import { SelectorTransposicion } from './SelectorTransposicion'
 
 /** Incremento/decremento del BPM con los botones táctiles. */
 const INCREMENTO_BPM = 1
@@ -7,18 +10,26 @@ const INCREMENTO_BPM = 1
 interface PropsControles {
   bpm: number
   seleccionManos: Mano
+  transposicion: number
+  armaduraFifths: number
   estadoMidi: string
   reproduciendo: boolean
   hayPartitura: boolean
   enEspera: boolean
+  preferenciasVista: PreferenciasVistaPartitura
   alCambiarBpm: (bpm: number) => void
   alCambiarManos: (manos: Mano) => void
+  alCambiarTransposicion: (semitones: number) => void
+  alSimplificarArmadura: () => void
   alCargarArchivo: (archivo: File) => void
   alConectarMidi: () => void
   alPrevisualizar: () => void
   alDetenerPrevisualizacion: () => void
   alIniciarEspera: () => void
   alDetener: () => void
+  alCambiarMostrarLetra: (mostrar: boolean) => void
+  alCambiarMostrarAnotaciones: (mostrar: boolean) => void
+  alCambiarMostrarTitulo: (mostrar: boolean) => void
   /** Contenido adicional de la barra (p. ej. el metrónomo). */
   children?: ReactNode
 }
@@ -82,6 +93,14 @@ export function Controles(props: PropsControles) {
         </button>
       </div>
 
+      <SelectorTransposicion
+        transposicion={props.transposicion}
+        armaduraFifths={props.armaduraFifths}
+        hayPartitura={props.hayPartitura}
+        alCambiarTransposicion={props.alCambiarTransposicion}
+        alSimplificarArmadura={props.alSimplificarArmadura}
+      />
+
       <button type="button" className="btn-tactil" onClick={props.alConectarMidi}>
         Conectar piano
       </button>
@@ -123,6 +142,13 @@ export function Controles(props: PropsControles) {
           <IconoDetener />
         </button>
       </div>
+
+      <GrupoVista
+        preferencias={props.preferenciasVista}
+        alCambiarLetra={props.alCambiarMostrarLetra}
+        alCambiarAnotaciones={props.alCambiarMostrarAnotaciones}
+        alCambiarTitulo={props.alCambiarMostrarTitulo}
+      />
 
       <span className="numeros-tabulares text-xs text-slate-400">{props.estadoMidi}</span>
 

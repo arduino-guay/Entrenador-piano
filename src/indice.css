@@ -104,6 +104,11 @@ body {
     opacity: 0.4;
     cursor: not-allowed;
   }
+
+  /* Conmutador activo (elemento visible de la partitura): contraste claro sobre el panel */
+  .btn-alternable[aria-pressed='true'] {
+    @apply bg-slate-700 text-white ring-2 ring-slate-400;
+  }
 }
 
 /* Respeta la preferencia de movimiento reducido */

@@ -1,6 +1,6 @@
 # Fases del proyecto — Entrenador Web de Piano
 
-**Última actualización:** 2026-11-29
+**Última actualización:** 2026-12-07
 
 Formato TODO: `- [x]` realizada · `- [ ]` pendiente.
 
@@ -72,8 +72,17 @@ Formato TODO: `- [x]` realizada · `- [ ]` pendiente.
 ### Extras de dominio
 - [x] Colores por defecto de las 7 notas (RF-04).
 - [x] Escala de la armadura en el teclado (RF-06.2) + `escala.ts`.
+- [x] Transporte de tonalidad (RF-11): *spin* de ±6 semitonos, botón «Simplificar» y
+      transporte del dibujo con la API de OpenSheetMusicDisplay (`TransposeCalculator` +
+      `Sheet.Transpose`). El motor transpone la línea de tiempo con
+      `notas/transposicion.ts`, así el visor, el teclado virtual y el evaluador
+      trabajan sobre la partitura transportada.
 - [x] Sincronización del BPM con el tempo de la partitura.
 - [x] Estado de teclas en tiempo real con *Note Off* (RF-06.3).
+- [x] Presentación limpia de la partitura (RF-10): `limpiadorPartitura.ts` elimina del XML de
+      renderizado letra, dinámicas/matices (`mf`, `mp`, `dolce`), cifrados y créditos; OSMD oculta
+      título, letra y nombres de parte. Conmutadores «Letra / Matices / Título» en la barra
+      superior, persistidos en `LocalStorage`.
 
 ---
 

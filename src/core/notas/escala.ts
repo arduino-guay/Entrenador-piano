@@ -1,10 +1,7 @@
-import { CANTIDAD_SEMITONOS_OCTAVA } from '../constantes'
+import { CANTIDAD_SEMITONOS_OCTAVA, SEMITONOS_POR_QUINTA } from '../constantes'
 
 /** Semitonos de cada grado de la escala mayor respecto a su tónica. */
 const INTERVALOS_ESCALA_MAYOR = [0, 2, 4, 5, 7, 9, 11]
-
-/** Semitonos que asciende cada quinta de la armadura (un sostenido). */
-const SEMITONOS_POR_QUINTA = 7
 
 /**
  * Calcula las clases de altura (0-11, siendo 0 = Do) de la escala mayor

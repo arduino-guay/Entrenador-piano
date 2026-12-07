@@ -12,6 +12,7 @@ La partitura es el centro de la práctica. El alumno puede seguir los eventos mu
 - Entrada MIDI en tiempo real con evaluación de Note On y feedback de notas acertadas o erróneas. Note Off actualiza el estado visual de las teclas, pero todavía no se evalúa la duración.
 - Previsualización sonora a BPM configurable y metrónomo visual y sonoro con subdivisiones.
 - Selección de mano derecha, izquierda o ambas; teclado virtual con notas esperadas, estado de pulsación y escala de la armadura.
+- Transporte de tonalidad con un *spin* de ±6 semitonos y un botón «Simplificar» que busca la armadura con menos alteraciones. El visor transporta con la API de OpenSheetMusicDisplay y el motor transpone la línea de tiempo, de modo que el teclado, la previsualización y la evaluación trabajan en el tono transportado.
 - Teclado virtual plegable para ampliar el área de partitura, especialmente útil en tablets.
 - Coloreado de la partitura por las siete notas naturales, sin cambiar el color por alteración u octava.
 - Preferencias guardadas en `localStorage` y partituras importadas guardadas en IndexedDB.

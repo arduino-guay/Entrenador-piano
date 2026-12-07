@@ -31,6 +31,30 @@ export function numeroMidiDesdeNota(nota: NotaMusical): number {
 }
 
 /**
+ * Devuelve la clase de altura (0-11, siendo 0 = Do) de un número MIDI,
+ * ignorando la octava.
+ *
+ * @param numeroMidi Número de nota MIDI.
+ * @returns Clase de altura entre 0 y 11.
+ */
+export function claseDeAltura(numeroMidi: number): number {
+  return (
+    ((numeroMidi % CANTIDAD_SEMITONOS_OCTAVA) + CANTIDAD_SEMITONOS_OCTAVA) %
+    CANTIDAD_SEMITONOS_OCTAVA
+  )
+}
+
+/**
+ * Comprueba si un texto corresponde a un paso natural válido (C..B).
+ *
+ * @param valor Texto que se quiere validar.
+ * @returns Verdadero si es un paso natural.
+ */
+export function esNombrePaso(valor: string): valor is NombrePaso {
+  return (NOTAS_NATURALES as readonly string[]).includes(valor)
+}
+
+/**
  * Devuelve el paso natural correspondiente a un número MIDI (clase de altura).
  * Ignora la octava y la alteración: 60 (C4) y 72 (C5) devuelven ambos 'C'.
  *
@@ -38,7 +62,7 @@ export function numeroMidiDesdeNota(nota: NotaMusical): number {
  * @returns Paso natural de la nota.
  */
 export function pasoDesdeNumeroMidi(numeroMidi: number): NombrePaso {
-  const clase = ((numeroMidi % CANTIDAD_SEMITONOS_OCTAVA) + CANTIDAD_SEMITONOS_OCTAVA) % CANTIDAD_SEMITONOS_OCTAVA
+  const clase = claseDeAltura(numeroMidi)
   const paso = NOTAS_NATURALES.find((p) => SEMITONOS_DESDE_DO_POR_PASO[p] === clase)
 
   if (paso === undefined) {
@@ -59,7 +83,7 @@ export function pasoDesdeNumeroMidi(numeroMidi: number): NombrePaso {
  */
 export function notaDesdeNumeroMidi(numeroMidi: number): NotaMusical {
   const octava = Math.floor(numeroMidi / CANTIDAD_SEMITONOS_OCTAVA) - DESPLAZAMIENTO_OCTAVA_MIDI
-  const clase = ((numeroMidi % CANTIDAD_SEMITONOS_OCTAVA) + CANTIDAD_SEMITONOS_OCTAVA) % CANTIDAD_SEMITONOS_OCTAVA
+  const clase = claseDeAltura(numeroMidi)
 
   let pasoElegido: NombrePaso = 'C'
   let mejorDistancia = Number.POSITIVE_INFINITY

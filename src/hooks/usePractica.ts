@@ -6,6 +6,7 @@ import {
   SUBDIVISION_METRONOMO_DEFECTO,
   TECLA_VIRTUAL_INFERIOR,
   TECLA_VIRTUAL_SUPERIOR,
+  TRANSPOSICION_INICIAL,
 } from '../core/constantes'
 import { ControladorPractica } from '../core/engine/controladorPractica'
 import type { EstadoPractica } from '../core/engine/maquinaEstados'
@@ -16,9 +17,12 @@ import { ServicioMidi } from '../core/midi/servicioMidi'
 import { analizarMusicxml } from '../core/musicxml/analizadorMusicxml'
 import { construirTimeline } from '../core/musicxml/constructorTimeline'
 import { descomprimirMxl } from '../core/musicxml/descompresorMxl'
+import type { PreferenciasVistaPartitura } from '../core/musicxml/limpiadorPartitura'
 import { validarComplejidadPartitura, validarTamanioArchivo } from '../core/musicxml/validadorPartitura'
+import { limitarTransposicion, transposicionMasSimple, transportarArmadura } from '../core/notas/armadura'
 import { clasesDeEscalaMayor } from '../core/notas/escala'
 import { numeroMidiDesdeNota } from '../core/notas/nota'
+import { transponerEventos } from '../core/notas/transposicion'
 import { usarAlmacenAjustes } from '../store/ajustes'
 import type { EventoMusical, Mano, PulsoMetronomo, SubdivisionMetronomo } from '../core/tipos'
 
@@ -31,8 +35,11 @@ const INTERVALO_ACTUALIZACION_CURSOR_MS = 50
  */
 export function usePractica() {
   const [xml, setXml] = useState<string | null>(null)
+  const [xmlOriginal, setXmlOriginal] = useState<string | null>(null)
+  const [transposicion, setTransposicion] = useState(TRANSPOSICION_INICIAL)
   const [timeline, setTimeline] = useState<EventoMusical[]>([])
   const [armaduraFifths, setArmaduraFifths] = useState(0)
+  const [armaduraOriginalFifths, setArmaduraOriginalFifths] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [estadoMidi, setEstadoMidi] = useState('Sin MIDI')
   const [estadoPractica, setEstadoPractica] = useState<EstadoPractica>('reposo')
@@ -63,9 +70,23 @@ export function usePractica() {
 
   const bpm = usarAlmacenAjustes((estado) => estado.bpm)
   const seleccionManos = usarAlmacenAjustes((estado) => estado.seleccionManos)
-  const margenSimultaneidadMs = usarAlmacenAjustes((estado) => estado.margenSimultaneidadMs)
+  const mostrarLetra = usarAlmacenAjustes((estado) => estado.mostrarLetra)
+  const mostrarAnotaciones = usarAlmacenAjustes((estado) => estado.mostrarAnotaciones)
+  const mostrarTituloYCreditos = usarAlmacenAjustes((estado) => estado.mostrarTituloYCreditos)
   const establecerBpm = usarAlmacenAjustes((estado) => estado.establecerBpm)
   const establecerSeleccionManos = usarAlmacenAjustes((estado) => estado.establecerSeleccionManos)
+  const establecerMostrarLetra = usarAlmacenAjustes((estado) => estado.establecerMostrarLetra)
+  const establecerMostrarAnotaciones = usarAlmacenAjustes((estado) => estado.establecerMostrarAnotaciones)
+  const establecerMostrarTituloYCreditos = usarAlmacenAjustes(
+    (estado) => estado.establecerMostrarTituloYCreditos,
+  )
+
+  // Objeto memoizado: el visor lo usa como dependencia de efecto y, sin esta
+  // estabilidad, la partitura se volvería a cargar en cada render.
+  const preferenciasVista = useMemo<PreferenciasVistaPartitura>(
+    () => ({ mostrarLetra, mostrarAnotaciones, mostrarTituloYCreditos }),
+    [mostrarLetra, mostrarAnotaciones, mostrarTituloYCreditos],
+  )
 
   // Crea el metrónomo una sola vez, suscribe el indicador visual y limpia al desmontar.
   useEffect(() => {
@@ -135,6 +156,97 @@ export function usePractica() {
     }
   }, [timeline, indiceCursor])
 
+  const detenerPrevisualizacion = useCallback(() => {
+    if (intervaloRef.current !== null) {
+      window.clearInterval(intervaloRef.current)
+      intervaloRef.current = null
+    }
+    reproductorRef.current?.detener()
+    setReproduciendo(false)
+  }, [])
+
+  /**
+   * Analiza un MusicXML original y reinicia la práctica con su línea de tiempo
+   * ya transportada al desplazamiento indicado.
+   *
+   * El XML original es la única fuente de verdad para el análisis; el transporte
+   * se aplica por un lado al motor (sobre la línea de tiempo) y por otro al visor
+   * (con la API de OpenSheetMusicDisplay), siempre con el mismo desplazamiento.
+   *
+   * @param textoXml MusicXML original que se quiere practicar.
+   * @param semitonos Desplazamiento de transporte aplicado a la práctica.
+   */
+  const aplicarPartitura = useCallback(
+    (textoXml: string, semitonos: number) => {
+      const partitura = analizarMusicxml(textoXml)
+      const validacion = validarComplejidadPartitura(partitura)
+      if (!validacion.esValida) {
+        setError(validacion.errores.join(' '))
+        return
+      }
+
+      detenerPrevisualizacion()
+
+      const ajustes = usarAlmacenAjustes.getState()
+      const armaduraTransportada = transportarArmadura(partitura.armaduraFifths, semitonos)
+      const eventos = transponerEventos(construirTimeline(partitura), semitonos, partitura.armaduraFifths)
+      const controlador = new ControladorPractica(eventos, ajustes.margenSimultaneidadMs)
+      controlador.establecerSeleccionManos(ajustes.seleccionManos)
+      controladorRef.current = controlador
+      teclasPulsadasRef.current.clear()
+      setTeclasPulsadas([])
+
+      const pendientes = controlador.obtenerNotasPendientes()
+
+      setXml(textoXml)
+      setTimeline(eventos)
+      setArmaduraFifths(armaduraTransportada)
+      setPulsosPorCompas(partitura.pulsosPorCompas)
+      metronomoRef.current?.establecerPulsosPorCompas(partitura.pulsosPorCompas)
+      setError(null)
+      setEstadoPractica(controlador.obtenerEstado())
+      setNotasEsperadas(pendientes.map(numeroMidiDesdeNota))
+      setNotasEsperadasDerecha(
+        pendientes.filter((nota) => nota.mano === 'derecha').map(numeroMidiDesdeNota),
+      )
+      setNotasEsperadasIzquierda(
+        pendientes.filter((nota) => nota.mano === 'izquierda').map(numeroMidiDesdeNota),
+      )
+      setNotasAcertadas([])
+      setNotasErroneas([])
+      setIndiceEventoActual(controlador.obtenerIndiceEventoActual())
+    },
+    [detenerPrevisualizacion],
+  )
+
+  // Cada cambio de partitura original o de transporte reconstruye la línea de
+  // tiempo y el evaluador con el desplazamiento vigente.
+  useEffect(() => {
+    if (xmlOriginal === null) {
+      return
+    }
+
+    try {
+      aplicarPartitura(xmlOriginal, transposicion)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'No se pudo transportar la partitura.')
+    }
+  }, [xmlOriginal, transposicion, aplicarPartitura])
+
+  /**
+   * Aplica un nuevo desplazamiento de transporte, recortado al rango permitido.
+   *
+   * @param semitonos Semitonos solicitados por la interfaz.
+   */
+  const cambiarTransposicion = useCallback((semitonos: number) => {
+    setTransposicion(limitarTransposicion(semitonos))
+  }, [])
+
+  /** Transporta la partitura a la armadura con menos alteraciones. */
+  const simplificarArmadura = useCallback(() => {
+    setTransposicion(transposicionMasSimple(armaduraOriginalFifths))
+  }, [armaduraOriginalFifths])
+
   const cargarXml = useCallback(
     (texto: string) => {
       try {
@@ -145,39 +257,19 @@ export function usePractica() {
           return
         }
 
-        const eventos = construirTimeline(partitura)
-        const controlador = new ControladorPractica(eventos, margenSimultaneidadMs)
-        controlador.establecerSeleccionManos(seleccionManos)
-        controladorRef.current = controlador
-        teclasPulsadasRef.current.clear()
-        setTeclasPulsadas([])
-
-        const pendientes = controlador.obtenerNotasPendientes()
-
-        setXml(texto)
-        setTimeline(eventos)
-        setArmaduraFifths(partitura.armaduraFifths)
-        setPulsosPorCompas(partitura.pulsosPorCompas)
-        metronomoRef.current?.establecerPulsosPorCompas(partitura.pulsosPorCompas)
+        // Cada partitura nueva arranca en su tonalidad original; el usuario puede
+        // simplificarla después con el control de transporte.
+        setArmaduraOriginalFifths(partitura.armaduraFifths)
+        setTransposicion(TRANSPOSICION_INICIAL)
+        setXmlOriginal(texto)
         metronomoRef.current?.establecerBpm(partitura.bpm)
         establecerBpm(partitura.bpm)
         setError(null)
-        setEstadoPractica(controlador.obtenerEstado())
-        setNotasEsperadas(pendientes.map(numeroMidiDesdeNota))
-        setNotasEsperadasDerecha(
-          pendientes.filter((nota) => nota.mano === 'derecha').map(numeroMidiDesdeNota),
-        )
-        setNotasEsperadasIzquierda(
-          pendientes.filter((nota) => nota.mano === 'izquierda').map(numeroMidiDesdeNota),
-        )
-        setNotasAcertadas([])
-        setNotasErroneas([])
-        setIndiceEventoActual(controlador.obtenerIndiceEventoActual())
       } catch (error) {
         setError(error instanceof Error ? error.message : 'No se pudo cargar la partitura.')
       }
     },
-    [seleccionManos, margenSimultaneidadMs, establecerBpm],
+    [establecerBpm],
   )
 
   const cargarArchivo = useCallback(
@@ -233,15 +325,6 @@ export function usePractica() {
       setError(error instanceof Error ? error.message : 'No se pudo conectar el teclado MIDI.')
     }
   }, [sincronizar])
-
-  const detenerPrevisualizacion = useCallback(() => {
-    if (intervaloRef.current !== null) {
-      window.clearInterval(intervaloRef.current)
-      intervaloRef.current = null
-    }
-    reproductorRef.current?.detener()
-    setReproduciendo(false)
-  }, [])
 
   const iniciarEspera = useCallback(() => {
     detenerPrevisualizacion()
@@ -369,6 +452,11 @@ export function usePractica() {
     teclasEscala,
     bpm,
     seleccionManos,
+    transposicion,
+    armaduraFifths,
+    armaduraOriginalFifths,
+    cambiarTransposicion,
+    simplificarArmadura,
     cargarArchivo,
     conectarMidi,
     iniciarEspera,
@@ -384,5 +472,9 @@ export function usePractica() {
     pulsoMetronomo,
     alternarMetronomo,
     cambiarSubdivisionMetronomo,
+    preferenciasVista,
+    establecerMostrarLetra,
+    establecerMostrarAnotaciones,
+    establecerMostrarTituloYCreditos,
   }
 }

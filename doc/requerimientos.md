@@ -95,6 +95,22 @@ Proporcionar una aplicación web interactiva para practicar piano centrada en do
 
 * **RF-09.2 Conservación de notas coloreadas:** La salida de impresión (vía impresión del navegador / guardar como PDF) debe reflejar las notas coloreadas según el mapa de 7 colores configurado por el usuario, aplicando estilos de impresión (@media print) limpios sin controles de interfaz innecesarios.
 
+### RF-10: Presentación Limpia de la Partitura
+
+* **RF-10.1 Ocultar letra:** La letra cantada bajo las notas puede ocultarse; por defecto no se muestra (basta con la información rítmica y melódica).
+* **RF-10.2 Ocultar anotaciones de expresión:** Deben poder ocultarse las dinámicas (`mf`, `mp`, ...), las indicaciones de carácter (`dolce`, `rit.`, ...), los pedales, los cifrados de acorde y las marcas de metrónomo, muy abundantes en exportaciones de MuseScore y que dificultan la lectura. Por defecto se ocultan.
+* **RF-10.3 Título y créditos:** El título, el compositor y los créditos de página pueden ocultarse para ganar espacio vertical de pentagrama.
+* **RF-10.4 Sin efecto en la evaluación:** La limpieza es solo visual: el tempo, la línea de tiempo y el motor de evaluación se calculan siempre sobre el MusicXML original.
+* **RF-10.5 Persistencia:** Las tres preferencias anteriores se guardan en `LocalStorage` y se ofrecen como conmutadores táctiles en la barra superior.
+
+### RF-11: Transporte a una Tonalidad Más Sencilla
+
+* **RF-11.1 Control de transporte:** Un *spin* (botones −/+, campo numérico y rango de ±6 semitonos) permite subir o bajar la partitura semitono a semitono antes o durante la práctica.
+* **RF-11.2 Simplificación de la armadura:** Un botón «Simplificar» transporta automáticamente la partitura a la armadura con menos alteraciones (Do mayor / La menor), desempatando por el menor desplazamiento.
+* **RF-11.3 Reescritura completa:** El transporte afecta a la armadura, las alturas (paso, alteración y octava) y los cifrados de acorde; por tanto, el visor, el teclado virtual, la previsualización sonora y el motor de evaluación trabajan siempre sobre la partitura transportada.
+* **RF-11.4 Accidentes recalculados:** Las alteraciones explícitas del archivo original se recalculan según la nueva tonalidad. Las notas fuera de la escala conservan su sonido con la grafía más sencilla: sostenidos en tonalidades sostenidas o neutras y bemoles en tonalidades bemoles.
+* **RF-11.5 Estado por partitura:** El transporte se reinicia al cargar una partitura nueva; no se guarda como preferencia global porque el desplazamiento óptimo depende de la tonalidad de cada obra.
+
 ---
 
 ## 3. Requerimientos No Funcionales y Técnicos
